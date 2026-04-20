@@ -1,0 +1,179 @@
+[
+  {
+    "table": "city",
+    "row_count": 4035,
+    "columns": [
+      {
+        "COLUMN_NAME": "ID",
+        "DATA_TYPE": "int",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "PRI"
+      },
+      {
+        "COLUMN_NAME": "Name",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "CountryCode",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "MUL"
+      },
+      {
+        "COLUMN_NAME": "District",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Population",
+        "DATA_TYPE": "int",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      }
+    ],
+    "relationships": [
+      {
+        "COLUMN_NAME": "CountryCode",
+        "REFERENCED_TABLE_NAME": "country",
+        "REFERENCED_COLUMN_NAME": "Code"
+      }
+    ]
+  },
+  {
+    "table": "country",
+    "row_count": 239,
+    "columns": [
+      {
+        "COLUMN_NAME": "Code",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "PRI"
+      },
+      {
+        "COLUMN_NAME": "Name",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Continent",
+        "DATA_TYPE": "enum",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "MUL"
+      },
+      {
+        "COLUMN_NAME": "Region",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "SurfaceArea",
+        "DATA_TYPE": "decimal",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "IndepYear",
+        "DATA_TYPE": "smallint",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Population",
+        "DATA_TYPE": "int",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "MUL"
+      },
+      {
+        "COLUMN_NAME": "LifeExpectancy",
+        "DATA_TYPE": "decimal",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "GNP",
+        "DATA_TYPE": "decimal",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "GNPOld",
+        "DATA_TYPE": "decimal",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "LocalName",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "GovernmentForm",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "HeadOfState",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Capital",
+        "DATA_TYPE": "int",
+        "IS_NULLABLE": "YES",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Code2",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      }
+    ],
+    "relationships": []
+  },
+  {
+    "table": "countrylanguage",
+    "row_count": 984,
+    "columns": [
+      {
+        "COLUMN_NAME": "CountryCode",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "PRI"
+      },
+      {
+        "COLUMN_NAME": "Language",
+        "DATA_TYPE": "char",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": "PRI"
+      },
+      {
+        "COLUMN_NAME": "IsOfficial",
+        "DATA_TYPE": "enum",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      },
+      {
+        "COLUMN_NAME": "Percentage",
+        "DATA_TYPE": "decimal",
+        "IS_NULLABLE": "NO",
+        "COLUMN_KEY": ""
+      }
+    ],
+    "relationships": [
+      {
+        "COLUMN_NAME": "CountryCode",
+        "REFERENCED_TABLE_NAME": "country",
+        "REFERENCED_COLUMN_NAME": "Code"
+      }
+    ]
+  }
+]

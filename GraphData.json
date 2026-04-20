@@ -1,0 +1,269 @@
+{
+  "nodes": {
+    "city": {
+      "id": "city",
+      "table_name": "city",
+      "columns": [
+        {
+          "name": "ID",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "CountryCode",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "District",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "Population",
+          "type": "int",
+          "nullable": false
+        }
+      ],
+      "pk": [
+        "ID"
+      ],
+      "fk": [
+        {
+          "column": "CountryCode",
+          "ref_table": "country",
+          "ref_column": "Code"
+        }
+      ],
+      "row_count": 4035,
+      "possible_table_names": [
+        "city"
+      ],
+      "possible_column_names": [
+        "ID",
+        "Name",
+        "CountryCode",
+        "District",
+        "Population"
+      ]
+    },
+    "country": {
+      "id": "country",
+      "table_name": "country",
+      "columns": [
+        {
+          "name": "Code",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "Name",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "Continent",
+          "type": "enum",
+          "nullable": false
+        },
+        {
+          "name": "Region",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "SurfaceArea",
+          "type": "decimal",
+          "nullable": false
+        },
+        {
+          "name": "IndepYear",
+          "type": "smallint",
+          "nullable": true
+        },
+        {
+          "name": "Population",
+          "type": "int",
+          "nullable": false
+        },
+        {
+          "name": "LifeExpectancy",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "GNP",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "GNPOld",
+          "type": "decimal",
+          "nullable": true
+        },
+        {
+          "name": "LocalName",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "GovernmentForm",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "HeadOfState",
+          "type": "char",
+          "nullable": true
+        },
+        {
+          "name": "Capital",
+          "type": "int",
+          "nullable": true
+        },
+        {
+          "name": "Code2",
+          "type": "char",
+          "nullable": false
+        }
+      ],
+      "pk": [
+        "Code"
+      ],
+      "fk": [],
+      "row_count": 239,
+      "possible_table_names": [
+        "country"
+      ],
+      "possible_column_names": [
+        "Code",
+        "Name",
+        "Continent",
+        "Region",
+        "SurfaceArea",
+        "IndepYear",
+        "Population",
+        "LifeExpectancy",
+        "GNP",
+        "GNPOld",
+        "LocalName",
+        "GovernmentForm",
+        "HeadOfState",
+        "Capital",
+        "Code2"
+      ]
+    },
+    "countrylanguage": {
+      "id": "countrylanguage",
+      "table_name": "countrylanguage",
+      "columns": [
+        {
+          "name": "CountryCode",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "Language",
+          "type": "char",
+          "nullable": false
+        },
+        {
+          "name": "IsOfficial",
+          "type": "enum",
+          "nullable": false
+        },
+        {
+          "name": "Percentage",
+          "type": "decimal",
+          "nullable": false
+        }
+      ],
+      "pk": [
+        "CountryCode",
+        "Language"
+      ],
+      "fk": [
+        {
+          "column": "CountryCode",
+          "ref_table": "country",
+          "ref_column": "Code"
+        }
+      ],
+      "row_count": 984,
+      "possible_table_names": [
+        "countrylanguage"
+      ],
+      "possible_column_names": [
+        "CountryCode",
+        "Language",
+        "IsOfficial",
+        "Percentage"
+      ]
+    }
+  },
+  "edges": [
+    {
+      "id": "e0",
+      "source_table": "city",
+      "target_table": "country",
+      "source_column": "CountryCode",
+      "target_column": "Code",
+      "type": "FK_TO_PK",
+      "cardinality": "MANY_TO_ONE"
+    },
+    {
+      "id": "e1",
+      "source_table": "countrylanguage",
+      "target_table": "country",
+      "source_column": "CountryCode",
+      "target_column": "Code",
+      "type": "FK_TO_PK",
+      "cardinality": "MANY_TO_ONE"
+    }
+  ],
+  "adjacency": {
+    "city": [
+      {
+        "table": "country",
+        "edge_id": "e0",
+        "join": {
+          "source_column": "CountryCode",
+          "target_column": "Code"
+        }
+      }
+    ],
+    "country": [
+      {
+        "table": "city",
+        "edge_id": "e0",
+        "join": {
+          "source_column": "Code",
+          "target_column": "CountryCode"
+        }
+      },
+      {
+        "table": "countrylanguage",
+        "edge_id": "e1",
+        "join": {
+          "source_column": "Code",
+          "target_column": "CountryCode"
+        }
+      }
+    ],
+    "countrylanguage": [
+      {
+        "table": "country",
+        "edge_id": "e1",
+        "join": {
+          "source_column": "CountryCode",
+          "target_column": "Code"
+        }
+      }
+    ]
+  }
+}

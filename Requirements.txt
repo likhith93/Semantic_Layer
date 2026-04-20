@@ -1,0 +1,11 @@
+# langchain>=1.0.0
+# langchain-core>=1.0.0
+# langgraph>=1.0.0
+# langchain-groq
+# python-dotenv
+
+langgraph==0.2.34
+langchain==0.2.16
+langchain-core==0.2.39
+langchain-groq
+python-dotenv
